@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>小手机索引 · 收录站</title>
+  <meta name="description" content="小手机（mfj / ffj / 开发中）作者与帖子的收录索引。仅提供作者主页与帖子链接，不提供小手机本体。" />
+  <meta name="theme-color" content="#f5f6fa" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6' y='2' width='12' height='20' rx='3.4' fill='%23111'/%3E%3Ccircle cx='12' cy='18.4' r='1.2' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="bg-canvas" aria-hidden="true">
+    <span class="blob blob-a"></span>
+    <span class="blob blob-b"></span>
+    <span class="blob blob-c"></span>
+    <span class="grain"></span>
+  </div>
+
+  <!-- ============ 顶栏 ============ -->
+  <header class="topbar">
+    <a class="brand" href="#/" data-ripple aria-label="返回首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="6.4" y="2.4" width="11.2" height="19.2" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="18.3" r="1.15" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-text">
+        <strong>小手机索引</strong>
+        <em>Phone Index · 收录站</em>
+      </span>
+    </a>
+
+    <div class="searchbar" role="search">
+      <svg class="search-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M16.1 16.1l4.3 4.3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索小手机、作者或标签…" autocomplete="off" enterkeyhint="search" aria-label="搜索小手机、作者或标签" />
+      <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+      <kbd title="按 / 快速搜索">/</kbd>
+    </div>
+
+    <div class="topbar-right">
+      <button class="btn btn-icon" id="noticesBtn" type="button" data-ripple aria-label="打开公告栏">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6a5.1 5.1 0 0 0-5.1 5.1v3.4c0 .74-.27 1.45-.75 2L4.9 16.1h14.2l-1.25-1.99a3.3 3.3 0 0 1-.75-2V8.7A5.1 5.1 0 0 0 12 3.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.9 18.6a2.2 2.2 0 0 0 4.2 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="dot-badge" id="noticeDot" hidden></span>
+      </button>
+      <button class="btn btn-ghost" id="aboutBtn" type="button" data-ripple>关于本站</button>
+    </div>
+  </header>
+
+  <!-- ============ 主体 ============ -->
+  <div class="layout">
+
+    <aside class="sidebar" aria-label="分类导航">
+      <div class="sidebar-head">
+        <span>分类</span>
+        <span class="sidebar-hint">A – Z</span>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <div class="sidebar-foot">
+        <p>仅收录作者主页与帖子链接<br />站内不提供小手机本体</p>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <section class="toolbar" id="toolbar"></section>
+      <section class="content" id="content" aria-live="polite"></section>
+      <section class="detail" id="detail" hidden></section>
+    </main>
+
+  </div>
+
+  <footer class="footer">
+    <p>本站仅做信息收录汇总 · 具体进度以作者主页或原帖为准</p>
+    <p class="footer-sub">© <span id="year"></span> 小手机索引</p>
+  </footer>
+
+  <!-- ============ 公告抽屉 ============ -->
+  <div class="scrim" id="scrim"></div>
+  <aside class="drawer" id="drawer" aria-label="公告栏" aria-hidden="true">
+    <div class="drawer-head">
+      <h2>公告</h2>
+      <button class="btn btn-icon" id="drawerClose" type="button" data-ripple aria-label="关闭公告栏">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <ul class="notice-list" id="noticeList"></ul>
+    <div class="drawer-foot">公告会保存在这里，随时可以重新阅读。</div>
+  </aside>
+
+  <!-- ============ 弹窗层 ============ -->
+  <div class="modal-layer" id="modalLayer" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

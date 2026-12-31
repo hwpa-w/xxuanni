@@ -228,11 +228,11 @@ window.SITE_DATA = {
       cat: 'free',
       sub: 'reviewed',
       apk: true,
-      tags: ['免审'],
+      tags: [],
       author: '芒果绵绵冰',
       authorUrl: 'https://xhslink.com/o/AH8UNK3LGe6',
       postUrl: '',
-      desc: '免费机，免审，有 APK 版本，具体游玩方式请以作者主页为准。',
+      desc: '免费机，有 APK 版本，具体游玩方式请以作者主页为准。',
       addedAt: '2026.12.23',
       updatedAt: '2026.12.23'
     },
@@ -1150,11 +1150,11 @@ window.SITE_DATA = {
       py: 'y',
       cat: 'free',
       sub: null,
-      tags: ['免审'],
+      tags: [],
       author: '透明雨^',
       authorUrl: 'https://xhslink.com/o/3DhnoLUlvlA',
       postUrl: '',
-      desc: '免费机，免审，授权方式请以作者主页为准。',
+      desc: '免费机，授权方式请以作者主页为准。',
       addedAt: '2026.12.23',
       updatedAt: '2026.12.23'
     },
@@ -1654,24 +1654,6 @@ window.SITE_DATA = {
 
     /* ===== 新增收录 · 付费机（第五批，2026.12.23） ===== */
     {
-      id: 'chiyao',
-      name: '吃药机',
-      py: 'c',
-      cat: 'paid',
-      sub: null,
-      tags: [],
-      author: '临界摆渡',
-      authorUrl: 'https://xhslink.com/o/5wVbX8ZjyHM',
-      postUrl: 'https://xhslink.com/o/9WmDnxElvcW',
-      desc: '付费机，内测已开过，现已正式开售；面向成年用户，具体说明见原帖。',
-      progress: {
-        '内测': { 'state': 'done', 'url': 'https://xhslink.com/o/97ltKenkQOF' },
-        '开售': { 'state': 'done', 'url': 'https://xhslink.com/o/9WmDnxElvcW' },
-      },
-      addedAt: '2026.12.23',
-      updatedAt: '2026.12.23'
-    },
-    {
       id: 'lirael',
       name: 'Lirael 机',
       py: 'l',
@@ -1791,13 +1773,13 @@ window.SITE_DATA = {
       py: 'k',
       cat: 'free',
       sub: null,
-      tags: ['免审', '有 APK', '有 IPA'],
+      tags: ['有 APK', '有 IPA'],
       apk: true,
       ipa: true,
       author: 'HyperCapybara',
       authorUrl: 'https://xhslink.com/o/7ob4Mnl2Pnf',
       postUrl: '',
-      desc: '免费机，免审，有 APK 与 IPA 两种安装包。',
+      desc: '免费机，有 APK 与 IPA 两种安装包。',
       addedAt: '2026.12.23',
       updatedAt: '2026.12.23'
     },
@@ -5740,6 +5722,94 @@ window.SITE_DATA = {
       desc: '米饭机已公开，公开链接见原帖。',
       addedAt: '2026.12.25',
       updatedAt: '2026.12.28'
+    },
+
+    /* ===== 新增收录（2026.12.30） ===== */
+    {
+      id: 'fleurl',
+      name: 'Fleurl 小手机',
+      py: '',
+      cat: 'dev',
+      sub: null,
+      tags: [],
+      author: 'Sivane',
+      authorUrl: 'https://xhslink.com/o/3jl7Di0kXBi',
+      postUrl: '',
+      desc: '开发中，作者暂未公开具体进度，详情见作者主页。',
+      addedAt: '2026.12.30',
+      updatedAt: '2026.12.30'
+    },
+    {
+      id: 'noni',
+      name: 'NØNi 小手机',
+      py: '',
+      cat: 'dev',
+      sub: null,
+      tags: [],
+      author: '别哭7了小兔`',
+      authorUrl: 'https://xhslink.com/o/5q7jO8EIOw2',
+      postUrl: '',
+      desc: '开发中，作者暂未公开具体进度，详情见作者主页。',
+      addedAt: '2026.12.30',
+      updatedAt: '2026.12.30'
+    },
+    {
+      id: 'celyra',
+      name: 'Celyra',
+      py: '',
+      cat: 'oss',
+      sub: null,
+      tags: ['开源'],
+      author: 'yoooo_',
+      authorUrl: 'https://xhslink.com/o/26yy9Z2LKMj',
+      postUrl: '',
+      desc: '作者已开源，源码与使用说明见作者主页。',
+      addedAt: '2026.12.30',
+      updatedAt: '2026.12.30'
+    },
+    {
+      id: 'elyu',
+      name: 'Elyu',
+      py: '',
+      cat: 'oss',
+      sub: null,
+      tags: ['开源'],
+      author: 'Elsa',
+      authorUrl: 'https://xhslink.com/o/7esJimsutqK',
+      postUrl: '',
+      desc: '作者已开源，源码与使用说明见作者主页。',
+      addedAt: '2026.12.30',
+      updatedAt: '2026.12.30'
+    },
+    {
+      id: 'jianghe',
+      name: '江河机',
+      py: '',
+      cat: 'free',
+      sub: null,
+      tags: ['士兵突击同人'],
+      author: '和你坐在日出山顶看川流的江河',
+      authorUrl: 'https://xhslink.com/o/J8QFqDkWnF',
+      postUrl: '',
+      desc: '收录于「免费机」，授权与审核方式请以作者主页为准。',
+      addedAt: '2026.12.30',
+      updatedAt: '2026.12.30'
+    },
+
+    /* ===== Celyra：同时收录于 免费机 / 开源 ===== */
+    {
+      id: 'celyra-free',
+      name: 'Celyra',
+      py: '',
+      cat: 'free',
+      sub: null,
+      tags: [],
+      author: 'yoooo_',
+      authorUrl: 'https://xhslink.com/o/26yy9Z2LKMj',
+      postUrl: '',
+      desc: '收录于「免费机」，授权与审核方式请以作者主页为准。',
+      addedAt: '2026.12.30',
+      updatedAt: '2026.12.30'
     },
 
   ]

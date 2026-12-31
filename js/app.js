@@ -150,6 +150,27 @@
     });
   }
 
+  /* 公告还没确认完（正在显示，或队列里还有），里程表就先别动 */
+  function noticeBlocking() {
+    if (!modalLayer.hidden && modalLayer.getAttribute('data-closeable') === '0') return true;
+    return modalQueue.indexOf('first') >= 0;
+  }
+
+  /* 让大数字从 0 滚到目标值（先落定起始位，再改 transform 触发过渡） */
+  function startHeroOdo() {
+    void toolbarEl.offsetHeight;
+    setTimeout(function () { playOdometer(toolbarEl); }, 30);
+  }
+
+  function releaseOdo() {
+    if (!odoWaiting) return;
+    if (!modalLayer.hidden) return;
+    if (modalQueue.length) return;
+    odoWaiting = false;
+    odoPlayed = true;
+    startHeroOdo();
+  }
+
   /* ============ 2. 状态 ============ */
   var state = {
     cat: 'all',
@@ -168,7 +189,8 @@
   var currentActions = {};
   var booted = false;
   var NEW_IDS = {};         /* 本次加载需要打「新」签的条目 */
-  var heroAnimated = false; /* 首页大数字是否已经滚过 */
+  var odoPlayed = false;    /* 首页大数字本回合是否已经滚过 */
+  var odoWaiting = false;   /* 已经渲染好但还没滚：在等公告确认 */
   var ODO_CELL = 1.2;       /* 每一位的高度（em），与 CSS 保持一致 */
 
   /* DOM */
@@ -326,7 +348,7 @@
 
     if (isOverview) {
       /* 「全部收录」：中间一个大的里程表数字 */
-      var animateHero = !heroAnimated;
+      var animateHero = !odoPlayed;
       toolbarEl.innerHTML =
         '<div class="hero">' +
           '<p class="page-eyebrow">' + esc(eyebrow) + '</p>' +
@@ -340,10 +362,14 @@
         '</div>' + chips;
 
       if (animateHero) {
-        heroAnimated = true;
-        requestAnimationFrame(function () {
-          requestAnimationFrame(function () { playOdometer(toolbarEl); });
-        });
+        if (noticeBlocking()) {
+          /* 公告还没确认：先停在起始位，等点「我已阅读并确认」后再滚上去 */
+          odoWaiting = true;
+        } else {
+          odoPlayed = true;
+          odoWaiting = false;
+          startHeroOdo();
+        }
       }
       bindSort();
       return;
@@ -589,7 +615,7 @@
     state.cat = cat || 'all';
     state.sub = null;
     state.view = 'home';
-    heroAnimated = false;   /* 每次进入首页，大数字重新从 0 滚一遍 */
+    odoPlayed = false;      /* 每次进入首页，大数字重新从 0 滚一遍 */
     detailEl.hidden = true;
     toolbarEl.hidden = false;
     contentEl.hidden = false;
@@ -800,7 +826,7 @@
   function drainQueue() {
     if (!booted) return;
     if (!modalLayer.hidden) return;
-    if (!modalQueue.length) return;
+    if (!modalQueue.length) { releaseOdo(); return; }
     var kind = modalQueue.shift();
     setTimeout(function () { showNotice(kind, { wait: true }); }, 260);
   }

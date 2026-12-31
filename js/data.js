@@ -1074,20 +1074,6 @@ window.SITE_DATA = {
       updatedAt: '2026.12.23'
     },
     {
-      id: 'fish',
-      name: 'fish 机',
-      py: 'f',
-      cat: 'free',
-      sub: null,
-      tags: [],
-      author: '人类累累呀',
-      authorUrl: 'https://xhslink.com/o/2TGVBGi5Yk3',
-      postUrl: '',
-      desc: '收录于「免费机」，授权与审核方式请以作者主页为准。',
-      addedAt: '2026.12.23',
-      updatedAt: '2026.12.23'
-    },
-    {
       id: 'anotherside',
       name: '另一端 THE OTHER SIDE 机',
       py: 'l',
